@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Оркестровый проигрыватель партитур</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="top">
+        <div>
+          <p class="eyebrow">Партитура · оркестр</p>
+          <h1>Оркестровый проигрыватель</h1>
+          <p class="lead">Загрузите партитуру LilyPond или MIDI — каждая партия звучит своим инструментом.</p>
+        </div>
+        <label class="load">
+          <input id="file" type="file" accept=".ly,.ily,.midi,.mid,audio/midi" />
+          <span>Загрузить партитуру</span>
+        </label>
+      </header>
+
+      <section class="stage">
+        <div class="now">
+          <p id="status" class="status">Загрузка оркестровых тембров…</p>
+          <h2 id="title">Увертюра «Саурон»</h2>
+          <p id="section" class="section">Демонстрационная партитура</p>
+          <div class="transport">
+            <button id="play" type="button" disabled>Играть</button>
+            <button id="pause" type="button" disabled>Пауза</button>
+            <button id="stop" type="button" disabled>Стоп</button>
+            <button id="demo" type="button">Демо: Саурон</button>
+          </div>
+          <label class="seek">
+            <span id="time">0:00</span>
+            <input id="seek" type="range" min="0" max="1000" value="0" />
+            <span id="duration">0:00</span>
+          </label>
+          <div class="sliders">
+            <label>Громкость <input id="volume" type="range" min="0" max="1" step="0.01" value="0.85" /></label>
+            <label>Темп <input id="rate" type="range" min="0.5" max="1.5" step="0.05" value="1" /> <b id="rateLabel">100%</b></label>
+          </div>
+          <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+          <div class="nowFill">
+            <strong>Сейчас звучит</strong>
+            <p id="soundingNow">Пока тишина — в начале партитуры пауза, либо воспроизведение не запущено.</p>
+          </div>
+        </div>
+        <aside>
+          <div class="asideHead">
+            <h3>Партии оркестра</h3>
+            <p id="partCount">—</p>
+          </div>
+          <div id="parts" class="parts"></div>
+        </aside>
+      </section>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
