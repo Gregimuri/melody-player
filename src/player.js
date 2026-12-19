@@ -1,4 +1,5 @@
 import { WorkletSynthesizer } from "spessasynth_lib";
+import { assetUrl } from "./asset-url.js";
 import { beatsToSeconds, secondsToBeats } from "./lilypond.js";
 import { panForFamily, resolveInstrument } from "./instruments.js";
 
@@ -27,9 +28,9 @@ export class OrchestraPlayer {
 
   async init() {
     this.context = new AudioContext();
-    await this.context.audioWorklet.addModule("./spessasynth_processor.min.js");
+    await this.context.audioWorklet.addModule(assetUrl("spessasynth_processor.min.js"));
     this.synth = new WorkletSynthesizer(this.context);
-    const bank = await fetch("./soundfonts/GeneralUser.sf2").then((response) => {
+    const bank = await fetch(assetUrl("soundfonts/GeneralUser.sf2")).then((response) => {
       if (!response.ok) throw new Error("Не удалось загрузить тембры оркестра");
       return response.arrayBuffer();
     });

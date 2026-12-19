@@ -1,3 +1,4 @@
+import { assetUrl } from "./asset-url.js";
 import { parseLilyPond } from "./lilypond.js";
 import { parseMidi } from "./midi.js";
 import { FAMILY_RU, familyRank } from "./instruments.js";
@@ -97,7 +98,10 @@ async function loadMidi(buffer, title) {
 
 async function loadDemo() {
   setStatus("Открываю увертюру «Саурон»…");
-  const text = await fetch("./scores/sauron-overture.ly").then((response) => response.text());
+  const text = await fetch(assetUrl("scores/sauron-overture.ly")).then((response) => {
+    if (!response.ok) throw new Error("Не удалось открыть демонстрационную партитуру");
+    return response.text();
+  });
   await loadLilyPond(text, "Увертюра «Саурон»");
 }
 

@@ -11,7 +11,9 @@ npm install
 npm run dev
 ```
 
-Откройте адрес, который покажет Vite. Сборка: `npm run build`, проверка разбора партитуры: `npm test`.
+Сборка для GitHub Pages использует базу `/melody-player/`. Локально откройте `http://127.0.0.1:4173/melody-player/` после `npm run build && npm run preview`. Проверка разбора партитуры: `npm test`.
+
+После слияния в `main` workflow публикует сайт на https://gregimuri.github.io/melody-player/. В настройках репозитория источником GitHub Pages должен быть GitHub Actions.
 
 ## Что можно загрузить
 
