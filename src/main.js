@@ -1,4 +1,3 @@
-import { assetUrl } from "./asset-url.js";
 import { parseLilyPond } from "./lilypond.js";
 import { parseMidi } from "./midi.js";
 import { FAMILY_RU, familyRank } from "./instruments.js";
@@ -12,7 +11,6 @@ const els = {
   play: document.getElementById("play"),
   pause: document.getElementById("pause"),
   stop: document.getElementById("stop"),
-  demo: document.getElementById("demo"),
   file: document.getElementById("file"),
   seek: document.getElementById("seek"),
   time: document.getElementById("time"),
@@ -68,6 +66,15 @@ function renderParts() {
   els.partCount.textContent = `${player.parts.length} партий, звучат ${sounding}`;
 }
 
+function renderEmpty() {
+  els.title.textContent = "Партитура не загружена";
+  els.section.textContent = "Загрузите файл LilyPond или MIDI.";
+  els.partCount.textContent = "—";
+  els.parts.innerHTML = `<p class="emptyParts">Партий пока нет. Загрузите партитуру.</p>`;
+  els.soundingNow.textContent = "Партитура ещё не загружена.";
+  setTransport(false);
+}
+
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (ch) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -96,15 +103,6 @@ async function loadMidi(buffer, title) {
   setStatus(`MIDI: ${score.parts.length} партий.`);
 }
 
-async function loadDemo() {
-  setStatus("Открываю увертюру «Саурон»…");
-  const text = await fetch(assetUrl("scores/sauron-overture.ly")).then((response) => {
-    if (!response.ok) throw new Error("Не удалось открыть демонстрационную партитуру");
-    return response.text();
-  });
-  await loadLilyPond(text, "Увертюра «Саурон»");
-}
-
 function setTransport(enabled) {
   els.play.disabled = !enabled || !player.ready;
   els.pause.disabled = !enabled || !player.ready;
@@ -131,7 +129,9 @@ function tickUi() {
   }).filter(Boolean);
   els.soundingNow.textContent = names.length
     ? names.join(", ")
-    : (player.playing ? "Сейчас в партитуре пауза." : "Воспроизведение не запущено.");
+    : (!player.score
+      ? "Партитура ещё не загружена."
+      : (player.playing ? "Сейчас в партитуре пауза." : "Воспроизведение не запущено."));
   window.__orchestra = player.snapshot();
   requestAnimationFrame(tickUi);
 }
@@ -167,7 +167,6 @@ els.stop.addEventListener("click", () => {
   player.stop();
   setStatus("Остановлено");
 });
-els.demo.addEventListener("click", () => loadDemo().catch((error) => setStatus(error.message)));
 els.file.addEventListener("change", async () => {
   const file = els.file.files?.[0];
   if (!file) return;
@@ -204,10 +203,10 @@ document.addEventListener("keydown", (event) => {
 
 tickUi();
 
-player.init().then(async () => {
-  setStatus(player.status);
-  await loadDemo();
-  setTransport(true);
+renderEmpty();
+
+player.init().then(() => {
+  setStatus("Оркестр готов. Загрузите партитуру LilyPond или MIDI.");
 }).catch((error) => {
   setStatus(error.message || "Оркестр не запустился");
 });

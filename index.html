@@ -23,13 +23,12 @@
       <section class="stage">
         <div class="now">
           <p id="status" class="status">Загрузка оркестровых тембров…</p>
-          <h2 id="title">Увертюра «Саурон»</h2>
-          <p id="section" class="section">Демонстрационная партитура</p>
+          <h2 id="title">Партитура не загружена</h2>
+          <p id="section" class="section">Загрузите файл LilyPond или MIDI.</p>
           <div class="transport">
             <button id="play" type="button" disabled>Играть</button>
             <button id="pause" type="button" disabled>Пауза</button>
             <button id="stop" type="button" disabled>Стоп</button>
-            <button id="demo" type="button">Демо: Саурон</button>
           </div>
           <label class="seek">
             <span id="time">0:00</span>
@@ -43,7 +42,7 @@
           <div class="meter" aria-hidden="true"><i id="meter"></i></div>
           <div class="nowFill">
             <strong>Сейчас звучит</strong>
-            <p id="soundingNow">Пока тишина — в начале партитуры пауза, либо воспроизведение не запущено.</p>
+            <p id="soundingNow">Партитура ещё не загружена.</p>
           </div>
         </div>
         <aside>
@@ -51,7 +50,7 @@
             <h3>Партии оркестра</h3>
             <p id="partCount">—</p>
           </div>
-          <div id="parts" class="parts"></div>
+          <div id="parts" class="parts"><p class="emptyParts">Партий пока нет. Загрузите партитуру.</p></div>
         </aside>
       </section>
     </div>

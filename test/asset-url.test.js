@@ -9,7 +9,7 @@ test("production asset paths follow the GitHub Pages base", () => {
   assert.match(vite, /base:\s*"\/melody-player\/"/);
   assert.match(player, /assetUrl\("spessasynth_processor\.min\.js"\)/);
   assert.match(player, /assetUrl\("soundfonts\/GeneralUser\.sf2"\)/);
-  assert.match(main, /assetUrl\("scores\/sauron-overture\.ly"\)/);
+  assert.doesNotMatch(main, /sauron-overture/);
+  assert.doesNotMatch(main, /loadDemo/);
   assert.doesNotMatch(player, /\.\/soundfonts\/GeneralUser\.sf2/);
-  assert.doesNotMatch(main, /\.\/scores\/sauron-overture\.ly/);
 });

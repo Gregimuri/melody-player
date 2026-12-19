@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { parseLilyPond, beatsToSeconds } from "../src/lilypond.js";
 import { resolveInstrument } from "../src/instruments.js";
 
-const source = readFileSync(new URL("../public/scores/sauron-overture.ly", import.meta.url), "utf8");
+const source = readFileSync(new URL("./fixtures/sauron-overture.ly", import.meta.url), "utf8");
 
 test("sauron overture keeps every named orchestral part", () => {
   const score = parseLilyPond(source);
