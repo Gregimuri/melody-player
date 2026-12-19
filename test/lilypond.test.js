@@ -99,3 +99,40 @@ test("strict LilyPond references still parse", () => {
   assert.equal(score.parts[0].noteCount, 5);
   assert.deepEqual(score.parts[0].notes.map((note) => note.midi), [74, 77, 76, 73, 74]);
 });
+
+test("staccato, trailing dash, and tremolo suffixes keep written pitches", () => {
+  const score = parseLilyPond(String.raw`
+    \version "2.24.0"
+    \language "english"
+    ost16 = { d,16-. d-. d-. d- }
+    timp = \fixed c' { d,1:32\pp }
+    fl1 = \fixed c' { \ost16 \timp }
+    \score {
+      \new Staff \with { instrumentName = "Fl. 1" } \fl1
+    }
+  `);
+  assert.equal(score.parts[0].noteCount, 5);
+  assert.deepEqual(score.parts[0].notes.map((note) => note.midi), [38, 50, 50, 50, 38]);
+  assert.equal(score.parts[0].notes[0].duration, 0.25);
+  assert.equal(score.parts[0].notes[4].duration, 4);
+  assert.equal(score.parts[0].notes[4].velocity, 48);
+});
+
+test("zimmer overture keeps digit part names and loads every staff", () => {
+  const zimmer = readFileSync(new URL("./fixtures/sauron-overture-zimmer.ly", import.meta.url), "utf8");
+  const score = parseLilyPond(zimmer);
+  assert.deepEqual(score.parts.map((part) => part.name), [
+    "Fl. 1", "Fl. 2", "Ob.", "C. ingl.", "Cl.", "B. cl.", "Bn.", "Cbn.",
+    "Hn. 1-4", "Tpt.", "Tbn. 1-3", "Tuba",
+    "Timp.", "Perc.",
+    "Harp", "Cel.", "Pad",
+    "Vln. 1", "Vln. 2", "Vla.", "Vc.", "Cb.",
+  ]);
+  const flute = score.parts.find((part) => part.name === "Fl. 1");
+  assert.ok(flute.noteCount > 0);
+  const timp = score.parts.find((part) => part.name === "Timp.");
+  assert.ok(timp.noteCount > 0);
+  assert.equal(timp.notes[0].midi, 38);
+  const bassoon = score.parts.find((part) => part.name === "Bn.");
+  assert.ok(bassoon.noteCount > 0);
+});

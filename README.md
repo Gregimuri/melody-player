@@ -19,7 +19,7 @@ npm run dev
 
 ## Что можно загрузить
 
-- `.ly` — партитура с партиями `\new Staff` / `\new DrumStaff` и именами `instrumentName`. Поддерживаются `\relative`, длительности, паузы, `R1*8`, `\repeat unfold`, `\tuplet`, `\tempo`, `\drummode`, аккорды и динамика.
+- `.ly` — партитура с партиями `\new Staff` / `\new DrumStaff` и именами `instrumentName`. Поддерживаются `\relative`, `\fixed`, длительности, паузы, `R1*8`, `\repeat unfold`, `\tuplet`, `\tempo`, `\drummode`, аккорды, динамика, штрихи вроде `-.` и тремоло `:32`.
 - Имена партий вроде `fl1` и ссылки на музыку без обратной косой черты тоже читаются.
 - `.mid` / `.midi` — партии берутся из дорожек и каналов, тембр — из Program Change.
 

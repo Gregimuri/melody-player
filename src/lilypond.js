@@ -2,6 +2,8 @@
  * LilyPond subset parser for orchestral scores like sauron-overture.ly.
  * Accepts both strict LilyPond references (\name) and the uploaded dialect:
  * identifiers with digits (fl1, vln1) and bare music variables (sFull, ost).
+ * Articulations such as `-.` and tremolo suffixes such as `:32` are skipped;
+ * the written pitch and duration are kept.
  */
 
 const STEP = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 };
@@ -505,13 +507,13 @@ class Parser {
     }
     if (DRUMS[bare]) {
       const dur = this.readDuration(null, word);
-      const dyn = this.readAttachmentDynamic();
+      const dyn = this.readNoteAttachments();
       return { kind: "drum", drum: DRUMS[bare], ...dur, dynamic: dyn };
     }
     if (looksLikeNote(word)) {
       const pitch = this.parsePitchToken(stripDurationLetters(word));
       const dur = this.readDuration(null, word);
-      const dyn = this.readAttachmentDynamic();
+      const dyn = this.readNoteAttachments();
       const tie = this.peek().type === "punct" && this.peek().value === "~";
       if (tie) this.next();
       return { kind: "note", pitch, ...dur, dynamic: dyn, tie };
@@ -530,7 +532,7 @@ class Parser {
     }
     this.expect("punct", ">");
     const dur = this.readDuration(null, "");
-    const dyn = this.readAttachmentDynamic();
+    const dyn = this.readNoteAttachments();
     return { kind: "chord", pitches, ...dur, dynamic: dyn };
   }
 
@@ -560,13 +562,43 @@ class Parser {
     return { base, dots, multiplier };
   }
 
-  readAttachmentDynamic() {
-    const tok = this.peek();
-    if (tok.type === "cmd" && DYNAMICS[tok.value] != null) {
-      this.next();
-      return DYNAMICS[tok.value];
+  readNoteAttachments() {
+    let dynamic = null;
+    while (true) {
+      const tok = this.peek();
+      if (tok.type === "cmd" && DYNAMICS[tok.value] != null) {
+        this.next();
+        dynamic = DYNAMICS[tok.value];
+        continue;
+      }
+      // Tremolo or measured repeat: `d,1:32`. Keep the written duration.
+      if (tok.type === "punct" && tok.value === ":") {
+        this.next();
+        if (this.peek().type === "number") this.next();
+        continue;
+      }
+      // Articulations: `-.`, `->`, `--`, `^`, `_`, or a trailing incomplete `d-`.
+      if (tok.type === "punct" && (tok.value === "-" || tok.value === "^" || tok.value === "_")) {
+        this.next();
+        this.skipArticulationScript();
+        continue;
+      }
+      break;
     }
-    return null;
+    return dynamic;
+  }
+
+  skipArticulationScript() {
+    const tok = this.peek();
+    if (tok.type === "punct" && ".>-^_+!".includes(tok.value)) {
+      this.next();
+      return;
+    }
+    if (tok.type === "number" || tok.type === "string") {
+      this.next();
+      return;
+    }
+    if (tok.type === "cmd" && DYNAMICS[tok.value] == null) this.next();
   }
 
   skipBlock() {
