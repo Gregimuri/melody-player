@@ -1,0 +1,246 @@
+orchscore 1
+
+title Wellerman (Велерман)
+meter 4/4
+key c minor
+tempo 1 1 96
+section 1 4 Verse 1
+section 5 8 Refrain
+
+
+part fl
+name Flute
+instrument flute
+balance 100
+
+bar 1
+C5 1/4
+C5 1/4
+C5 1/4
+Eb5 1/4
+
+bar 2
+D5 1/4
+C5 1/4
+Bb4 1/4
+C5 1/4
+
+bar 3
+C5 1/4
+C5 1/4
+C5 1/4
+Eb5 1/4
+
+bar 4
+D5 1/4
+C5 1/4
+Bb4 1/4
+G4 1/4
+
+bar 5
+C5 1/4
+C5 1/4
+Eb5 1/4
+D5 1/4
+
+bar 6
+C5 1/4
+Bb4 1/4
+C5 1/4
+C5 1/4
+
+bar 7
+C5 1/4
+Eb5 1/4
+D5 1/4
+C5 1/4
+
+bar 8
+Bb4 1/4
+C5 1/4
+C5 1/2
+
+
+part cl
+name Clarinet in Bb
+instrument clarinet
+balance 90
+pitch written
+transpose -2
+
+bar 1
+D5 1/4
+D5 1/4
+D5 1/4
+F5 1/4
+
+bar 2
+E5 1/4
+D5 1/4
+C5 1/4
+D5 1/4
+
+bar 3
+D5 1/4
+D5 1/4
+D5 1/4
+F5 1/4
+
+bar 4
+E5 1/4
+D5 1/4
+C5 1/4
+A4 1/4
+
+bar 5
+D5 1/4
+D5 1/4
+F5 1/4
+E5 1/4
+
+bar 6
+D5 1/4
+C5 1/4
+D5 1/4
+D5 1/4
+
+bar 7
+D5 1/4
+F5 1/4
+E5 1/4
+D5 1/4
+
+bar 8
+C5 1/4
+D5 1/4
+D5 1/2
+
+
+part vn1
+name Violin I
+instrument violin
+balance 105
+
+bar 1
+dyn mf
+C5 1/4
+C5 1/4
+C5 1/4
+Eb5 1/4
+
+bar 2
+D5 1/4
+C5 1/4
+Bb4 1/4
+C5 1/4
+
+bar 3
+C5 1/4
+C5 1/4
+C5 1/4
+Eb5 1/4
+
+bar 4
+D5 1/4
+C5 1/4
+Bb4 1/4
+G4 1/4
+
+bar 5
+C5 1/4
+C5 1/4
+Eb5 1/4
+D5 1/4
+
+bar 6
+C5 1/4
+Bb4 1/4
+C5 1/4
+C5 1/4
+
+bar 7
+C5 1/4
+Eb5 1/4
+D5 1/4
+C5 1/4
+
+bar 8
+Bb4 1/4
+C5 1/4
+C5 1/2 tie
+
+
+part vn2
+name Violin II
+instrument violin
+balance 90
+
+bar 1
+G4 1/2
+G4 1/2
+
+bar 2
+F4 1/2
+Eb4 1/2
+
+bar 3
+G4 1/2
+G4 1/2
+
+bar 4
+F4 1/2
+D4 1/2
+
+bar 5
+G4 1/2
+G4 1/2
+
+bar 6
+F4 1/2
+G4 1/2
+
+bar 7
+G4 1/2
+G4 1/2
+
+bar 8
+F4 1/2
+G4 1/2
+
+
+part vc
+name Cello
+instrument cello
+balance 95
+
+bar 1
+C3 1/2
+C3 1/2
+
+bar 2
+F2 1/2
+C3 1/2
+
+bar 3
+C3 1/2
+C3 1/2
+
+bar 4
+F2 1/2
+G2 1/2
+
+bar 5
+C3 1/2
+C3 1/2
+
+bar 6
+F2 1/2
+C3 1/2
+
+bar 7
+C3 1/2
+C3 1/2
+
+bar 8
+G2 1/2
+C3 1/2
