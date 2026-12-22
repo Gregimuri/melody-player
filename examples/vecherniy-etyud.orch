@@ -1,0 +1,324 @@
+# Вечерний этюд — короткий оригинальный пример OrchScore 1.
+# Высоты: C4 = MIDI 60. Длительности — доли целой ноты.
+orchscore 1
+title Вечерний этюд
+meter 4/4
+key d minor
+tempo 1 1 66
+tempo 5 1 84
+section 1 4 Сумерки
+section 5 8 Отсвет
+
+part fl
+name Флейта
+instrument flute
+balance 90
+pitch concert
+
+bar 1
+dyn mp
+A4 1/4
+D5 1/4
+F5 1/8 staccato
+E5 1/8
+D5 1/4
+
+bar 2
+Cs5 1/4 accent
+D5 1/4
+A4 1/2 tenuto
+
+bar 3
+hairpin crescendo bars 2
+F4 1/4
+A4 1/4
+D5 1/4
+F5 1/4
+
+bar 4
+dyn mf
+E5 1/4
+D5 1/4
+Cs5 1/4
+D5 1/4
+
+bar 5
+dyn f
+D5 1/4 marcato
+F5 1/4
+E5 1/4
+D5 1/4
+
+bar 6
+A4 1/2
+D5 1/2
+
+part bcl
+name Бас-кларнет
+instrument bass-clarinet
+balance 94
+pitch written
+transpose -14
+
+bar 1
+dyn pp
+G3 1/1
+
+bar 2
+G3 1/2
+A3 1/2
+
+bar 3
+G3 1/1
+
+bar 4
+F3 1/2
+G3 1/2
+
+bar 5
+dyn mp
+G3 1/4 staccato
+G3 1/4 staccato
+G3 1/4 staccato
+G3 1/4 staccato
+
+bar 6
+A3 1/2
+G3 1/2
+
+bar 7
+dyn p
+G3 1/1
+
+bar 8
+G3 1/1
+
+part cbn
+name Контрафагот
+instrument contrabassoon
+balance 96
+pitch written
+transpose -12
+
+bar 1
+dyn pp
+D3 1/1
+
+bar 2
+D3 1/1
+
+bar 3
+D3 1/2
+C3 1/2
+
+bar 4
+D3 1/1
+
+bar 5
+dyn mp
+D3 1/2
+A2 1/2
+
+bar 6
+D3 1/1
+
+bar 7
+D3 1/2
+C3 1/2
+
+bar 8
+D3 1/1
+
+part hn
+name Валторна
+instrument horn
+balance 88
+pitch concert
+
+bar 1
+dyn p
+rest 1/1
+
+bar 2
+D3 1/2
+A3 1/2
+
+bar 3
+F3 1/1
+
+bar 4
+E3 1/2
+D3 1/2
+
+bar 5
+dyn mf
+A3 1/4
+D4 1/4
+C4 1/4
+A3 1/4
+
+bar 6
+F3 1/2
+D3 1/2
+
+bar 7
+dyn p
+D3 1/1
+
+bar 8
+rest 1/1
+
+part vln
+name Скрипки
+instrument violin
+balance 100
+pitch concert
+
+bar 1
+dyn pp
+technique tremolo
+D4 1/1 tremolo
+
+bar 2
+technique arco
+A4 1/4
+D5 1/4
+F5 1/4
+E5 1/4
+
+bar 3
+D5 1/2
+A4 1/2
+
+bar 4
+technique pizzicato
+D4 1/4
+F4 1/4
+A4 1/4
+D5 1/4
+
+bar 5
+technique arco
+dyn f
+D5 1/4 accent
+F5 1/8 staccato
+E5 1/8
+D5 1/2
+
+bar 6
+Cs5 1/4
+D5 1/4
+A4 1/2
+
+bar 7
+hairpin diminuendo bars 2
+dyn mf
+D5 1/1
+
+bar 8
+dyn p
+D4 1/1
+
+part pad
+name Подкладка
+instrument pad
+balance 68
+pitch concert
+
+bar 1
+dyn pp
+chord 1/1
+D3
+A3
+D4
+end
+
+bar 2
+chord 1/1
+D3
+A3
+D4
+end
+
+bar 3
+chord 1/1
+Bb2
+F3
+D4
+end
+
+bar 4
+chord 1/1
+A2
+E3
+Cs4
+end
+
+bar 5
+dyn mp
+chord 1/1
+D3
+A3
+F4
+end
+
+bar 6
+chord 1/1
+D3
+A3
+D4
+end
+
+bar 7
+dyn p
+chord 1/1
+G2
+D3
+Bb3
+end
+
+bar 8
+chord 1/1
+D3
+A3
+D4
+end
+
+part timp
+name Литавры
+instrument timpani
+balance 94
+pitch concert
+
+bar 1
+dyn pp
+D3 1/1 tremolo:16
+
+bar 2
+rest 1/1
+
+bar 3
+rest 1/1
+
+bar 4
+A2 1/2
+D3 1/2
+
+bar 5
+dyn f
+D3 1/4 accent
+rest 1/4
+D3 1/4
+rest 1/4
+
+bar 6
+rest 1/1
+
+bar 7
+dyn mp
+A2 1/2
+D3 1/2
+
+bar 8
+dyn p
+D3 1/1

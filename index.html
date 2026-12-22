@@ -12,10 +12,10 @@
         <div>
           <p class="eyebrow">Партитура · оркестр</p>
           <h1>Оркестровый проигрыватель</h1>
-          <p class="lead">Загрузите партитуру LilyPond или MIDI — каждая партия звучит своим инструментом.</p>
+          <p class="lead">Загрузите партитуру OrchScore, LilyPond или MIDI — каждая партия звучит своим инструментом.</p>
         </div>
         <label class="load">
-          <input id="file" type="file" accept=".ly,.ily,.midi,.mid,audio/midi" />
+          <input id="file" type="file" accept=".orch,.ly,.ily,.midi,.mid,audio/midi,text/plain" />
           <span>Загрузить партитуру</span>
         </label>
       </header>
@@ -24,7 +24,7 @@
         <div class="now">
           <p id="status" class="status">Загрузка оркестровых тембров…</p>
           <h2 id="title">Партитура не загружена</h2>
-          <p id="section" class="section">Загрузите файл LilyPond или MIDI.</p>
+          <p id="section" class="section">Загрузите файл OrchScore, LilyPond или MIDI.</p>
           <div class="transport">
             <button id="play" type="button" disabled>Играть</button>
             <button id="pause" type="button" disabled>Пауза</button>

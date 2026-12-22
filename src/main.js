@@ -1,5 +1,6 @@
 import { parseLilyPond } from "./lilypond.js";
 import { parseMidi } from "./midi.js";
+import { looksLikeOrchScore, parseOrchScore } from "./orchscore.js";
 import { FAMILY_RU, familyRank } from "./instruments.js";
 import { OrchestraPlayer } from "./player.js";
 
@@ -48,10 +49,11 @@ function renderParts() {
   els.parts.innerHTML = families.map((family) => {
     const rows = groups.get(family).map((part) => {
       const silent = part.noteCount === 0;
+      const sample = part.voice.sampleNote ? ` · ${part.voice.sampleNote}` : "";
       return `<article class="part ${silent ? "silent" : ""} ${part.mute ? "muted" : ""}" data-part="${part.index}">
         <div>
           <strong>${escapeHtml(part.name)}</strong>
-          <span>${escapeHtml(part.voice.ru)} · программа ${part.voice.drums ? "ударные" : part.voice.program + 1}</span>
+          <span>${escapeHtml(part.voice.ru)} · программа ${part.voice.drums ? "ударные" : `${part.voice.bank ? `${part.voice.bank}:` : ""}${part.voice.program + 1}`}${escapeHtml(sample)}</span>
           <em>${silent ? "в этой партитуре молчит" : `${part.noteCount} нот`}</em>
         </div>
         <div class="partActions">
@@ -68,7 +70,7 @@ function renderParts() {
 
 function renderEmpty() {
   els.title.textContent = "Партитура не загружена";
-  els.section.textContent = "Загрузите файл LilyPond или MIDI.";
+  els.section.textContent = "Загрузите файл OrchScore, LilyPond или MIDI.";
   els.partCount.textContent = "—";
   els.parts.innerHTML = `<p class="emptyParts">Партий пока нет. Загрузите партитуру.</p>`;
   els.soundingNow.textContent = "Партитура ещё не загружена.";
@@ -81,26 +83,14 @@ function escapeHtml(value) {
   }[ch]));
 }
 
-async function loadLilyPond(text, title) {
-  const score = parseLilyPond(text);
+async function showScore(score, title, loadedText) {
   score.title = title;
   await player.loadScore(score, title);
-  els.title.textContent = title;
-  els.section.textContent = "Партитура LilyPond";
+  els.title.textContent = score.title || title;
+  els.section.textContent = loadedText;
   renderParts();
   setTransport(true);
   setStatus(`Загружено партий: ${score.parts.length}. Можно играть.`);
-}
-
-async function loadMidi(buffer, title) {
-  const score = parseMidi(buffer);
-  score.title = title;
-  await player.loadScore(score, title);
-  els.title.textContent = title;
-  els.section.textContent = "Файл MIDI";
-  renderParts();
-  setTransport(true);
-  setStatus(`MIDI: ${score.parts.length} партий.`);
 }
 
 function setTransport(enabled) {
@@ -171,8 +161,20 @@ els.file.addEventListener("change", async () => {
   const file = els.file.files?.[0];
   if (!file) return;
   try {
-    if (/\.midi?$/i.test(file.name)) await loadMidi(await file.arrayBuffer(), file.name);
-    else await loadLilyPond(await file.text(), file.name);
+    if (/\.midi?$/i.test(file.name)) {
+      const score = parseMidi(await file.arrayBuffer());
+      await showScore(score, file.name, "Файл MIDI");
+      setStatus(`MIDI: ${score.parts.length} партий.`);
+      return;
+    }
+    const text = await file.text();
+    if (looksLikeOrchScore(text, file.name)) {
+      const score = parseOrchScore(text);
+      await showScore(score, score.title || file.name, "Партитура OrchScore");
+      return;
+    }
+    const score = parseLilyPond(text);
+    await showScore(score, file.name, "Партитура LilyPond");
   } catch (error) {
     setStatus(error.message || "Не удалось прочитать файл");
   }
@@ -206,7 +208,7 @@ tickUi();
 renderEmpty();
 
 player.init().then(() => {
-  setStatus("Оркестр готов. Загрузите партитуру LilyPond или MIDI.");
+  setStatus("Оркестр готов. Загрузите партитуру OrchScore, LilyPond или MIDI.");
 }).catch((error) => {
   setStatus(error.message || "Оркестр не запустился");
 });
