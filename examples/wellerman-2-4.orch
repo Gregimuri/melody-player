@@ -1,0 +1,383 @@
+orchscore 1
+
+title Wellerman (Велерман)
+meter 2/4
+key a minor
+tempo 1 1 96
+section 1 8 Verse 1
+section 9 16 Verse 2
+section 17 24 Refrain
+
+
+part fl
+name Flute
+instrument flute
+balance 100
+
+bar 1
+E4 1/4
+rest 1/4
+
+bar 2
+A3 1/4
+A3 1/8
+A3 1/8
+
+bar 3
+A3 1/4
+C4 1/4
+
+bar 4
+E4 1/4
+E4 1/4
+
+bar 5
+E4 1/4
+E4 1/4
+
+bar 6
+F4 1/4
+D4 1/8
+D4 1/8
+
+bar 7
+D4 1/4
+F4 1/8
+F4 1/8
+
+bar 8
+A3 1/8
+A3 1/8
+E4 1/4
+
+bar 9
+E4 1/4
+E4 1/4
+
+bar 10
+A3 1/4
+A3 1/4
+
+bar 11
+A3 1/4
+C4 1/4
+
+bar 12
+E4 1/4
+E4 1/4
+
+bar 13
+E4 1/4
+E4 1/4
+
+bar 14
+E4 1/4
+D4 1/4
+
+bar 15
+C4 1/8
+C4 1/8
+B3 1/4
+
+bar 16
+A3 1/2
+tie
+
+bar 17
+A3 1/2
+tie
+
+bar 18
+A3 1/2
+
+bar 19
+A3 3/8
+F4 1/8
+
+bar 20
+G4 1/8
+G4 1/8
+E4 1/4
+
+bar 21
+E4 3/8
+E4 1/8
+
+bar 22
+F4 1/4
+D4 1/4
+
+bar 23
+D4 1/8
+D4 1/8
+F4 1/4
+
+bar 24
+A3 1/4
+E4 1/4
+
+
+part vn1
+name Violin I
+instrument violin
+balance 105
+
+bar 1
+E4 1/4
+rest 1/4
+
+bar 2
+A3 1/4
+A3 1/8
+A3 1/8
+
+bar 3
+A3 1/4
+C4 1/4
+
+bar 4
+E4 1/4
+E4 1/4
+
+bar 5
+E4 1/4
+E4 1/4
+
+bar 6
+F4 1/4
+D4 1/8
+D4 1/8
+
+bar 7
+D4 1/4
+F4 1/8
+F4 1/8
+
+bar 8
+A3 1/8
+A3 1/8
+E4 1/4
+
+bar 9
+E4 1/4
+E4 1/4
+
+bar 10
+A3 1/4
+A3 1/4
+
+bar 11
+A3 1/4
+C4 1/4
+
+bar 12
+E4 1/4
+E4 1/4
+
+bar 13
+E4 1/4
+E4 1/4
+
+bar 14
+E4 1/4
+D4 1/4
+
+bar 15
+C4 1/8
+C4 1/8
+B3 1/4
+
+bar 16
+A3 1/2
+tie
+
+bar 17
+A3 1/2
+tie
+
+bar 18
+A3 1/2
+
+bar 19
+A3 3/8
+F4 1/8
+
+bar 20
+G4 1/8
+G4 1/8
+E4 1/4
+
+bar 21
+E4 3/8
+E4 1/8
+
+bar 22
+F4 1/4
+D4 1/4
+
+bar 23
+D4 1/8
+D4 1/8
+F4 1/4
+
+bar 24
+A3 1/4
+E4 1/4
+
+
+part vn2
+name Violin II
+instrument violin
+balance 90
+
+bar 1
+rest 1/4
+rest 1/4
+
+bar 2
+A3 1/2
+
+bar 3
+C4 1/2
+
+bar 4
+E4 1/2
+
+bar 5
+E4 1/2
+
+bar 6
+F4 1/2
+
+bar 7
+D4 1/2
+
+bar 8
+E4 1/2
+
+bar 9
+E4 1/2
+
+bar 10
+A3 1/2
+
+bar 11
+C4 1/2
+
+bar 12
+E4 1/2
+
+bar 13
+E4 1/2
+
+bar 14
+D4 1/2
+
+bar 15
+B3 1/2
+
+bar 16
+A3 1/2
+
+bar 17
+A3 1/2
+
+bar 18
+C4 1/2
+
+bar 19
+G3 1/2
+
+bar 20
+G3 1/2
+
+bar 21
+F3 1/2
+
+bar 22
+F3 1/2
+
+bar 23
+E3 1/2
+
+bar 24
+E3 1/2
+
+
+part vc
+name Cello
+instrument cello
+balance 95
+
+bar 1
+rest 1/4
+rest 1/4
+
+bar 2
+A2 1/2
+
+bar 3
+A2 1/2
+
+bar 4
+E3 1/2
+
+bar 5
+E3 1/2
+
+bar 6
+D3 1/2
+
+bar 7
+D3 1/2
+
+bar 8
+A2 1/2
+
+bar 9
+A2 1/2
+
+bar 10
+A2 1/2
+
+bar 11
+A2 1/2
+
+bar 12
+E3 1/2
+
+bar 13
+E3 1/2
+
+bar 14
+D3 1/2
+
+bar 15
+E3 1/2
+
+bar 16
+A2 1/2
+
+bar 17
+A2 1/2
+
+bar 18
+F2 1/2
+
+bar 19
+C3 1/2
+
+bar 20
+C3 1/2
+
+bar 21
+D3 1/2
+
+bar 22
+D3 1/2
+
+bar 23
+A2 1/2
+
+bar 24
+A2 1/2
