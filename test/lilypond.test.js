@@ -78,7 +78,9 @@ test("tempo map follows the overture and instruments stay distinct", () => {
   assert.equal(byName["Picc."], "Пикколо");
   assert.equal(byName["Fl. 1"], "Флейта");
   assert.equal(byName["C. ingl."], "Английский рожок");
-  assert.equal(byName["Hn. 1-2"], "Валторна");
+  assert.equal(byName["Hn. 1-2"], "Валторны");
+  assert.equal(byName["B. cl."], "Бас-кларнет");
+  assert.equal(byName["Cbn."], "Контрафагот");
   assert.equal(byName["Tbn. 1-3"], "Тромбон");
   assert.equal(byName["Vln. 1"], "Скрипка");
   assert.equal(byName["Cb."], "Контрабас");
@@ -116,6 +118,8 @@ test("staccato, trailing dash, and tremolo suffixes keep written pitches", () =>
   assert.equal(score.parts[0].notes[0].duration, 0.25);
   assert.equal(score.parts[0].notes[4].duration, 4);
   assert.equal(score.parts[0].notes[4].velocity, 48);
+  assert.ok(score.parts[0].notes[0].articulations.includes("staccato"));
+  assert.equal(score.parts[0].notes[4].tremolo, 32);
 });
 
 test("zimmer overture keeps digit part names and loads every staff", () => {

@@ -2,8 +2,8 @@
  * LilyPond subset parser for orchestral scores like sauron-overture.ly.
  * Accepts both strict LilyPond references (\name) and the uploaded dialect:
  * identifiers with digits (fl1, vln1) and bare music variables (sFull, ost).
- * Articulations such as `-.` and tremolo suffixes such as `:32` are skipped;
- * the written pitch and duration are kept.
+ * Articulations such as `-.` and tremolo suffixes such as `:32` are kept on the note
+ * so playback can shorten, accent, or repeat the written pitch.
  */
 
 const STEP = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 };
@@ -481,9 +481,13 @@ class Parser {
       const den = this.peek().type === "number" ? this.next().value : 4;
       return { kind: "time", num, den };
     }
-    if (name === "clef" || name === "transposition") {
+    if (name === "clef") {
       if (this.peek().type === "word" || this.peek().type === "string") this.next();
       return { kind: "skip" };
+    }
+    if (name === "transposition") {
+      const pitchWord = this.peek().type === "word" ? this.next().value : "c";
+      return { kind: "transposition", pitch: this.parsePitchToken(pitchWord) };
     }
     if (DYNAMICS[name] != null) return { kind: "dynamic", value: DYNAMICS[name], name };
     if (this.vars.has(name)) return { kind: "ref", name };
@@ -507,16 +511,16 @@ class Parser {
     }
     if (DRUMS[bare]) {
       const dur = this.readDuration(null, word);
-      const dyn = this.readNoteAttachments();
-      return { kind: "drum", drum: DRUMS[bare], ...dur, dynamic: dyn };
+      const attach = this.readNoteAttachments();
+      return { kind: "drum", drum: DRUMS[bare], ...dur, ...attach };
     }
     if (looksLikeNote(word)) {
       const pitch = this.parsePitchToken(stripDurationLetters(word));
       const dur = this.readDuration(null, word);
-      const dyn = this.readNoteAttachments();
+      const attach = this.readNoteAttachments();
       const tie = this.peek().type === "punct" && this.peek().value === "~";
       if (tie) this.next();
-      return { kind: "note", pitch, ...dur, dynamic: dyn, tie };
+      return { kind: "note", pitch, ...dur, ...attach, tie };
     }
     if (DYNAMICS[word] != null) return { kind: "dynamic", value: DYNAMICS[word], name: word };
     return { kind: "skip" };
@@ -532,8 +536,8 @@ class Parser {
     }
     this.expect("punct", ">");
     const dur = this.readDuration(null, "");
-    const dyn = this.readNoteAttachments();
-    return { kind: "chord", pitches, ...dur, dynamic: dyn };
+    const attach = this.readNoteAttachments();
+    return { kind: "chord", pitches, ...dur, ...attach };
   }
 
   readDuration(forced, word) {
@@ -564,6 +568,8 @@ class Parser {
 
   readNoteAttachments() {
     let dynamic = null;
+    const articulations = [];
+    let tremolo = null;
     while (true) {
       const tok = this.peek();
       if (tok.type === "cmd" && DYNAMICS[tok.value] != null) {
@@ -571,34 +577,52 @@ class Parser {
         dynamic = DYNAMICS[tok.value];
         continue;
       }
-      // Tremolo or measured repeat: `d,1:32`. Keep the written duration.
+      // Tremolo or measured repeat: `d,1:32`.
       if (tok.type === "punct" && tok.value === ":") {
         this.next();
-        if (this.peek().type === "number") this.next();
+        tremolo = this.peek().type === "number" ? this.next().value : 16;
         continue;
       }
       // Articulations: `-.`, `->`, `--`, `^`, `_`, or a trailing incomplete `d-`.
       if (tok.type === "punct" && (tok.value === "-" || tok.value === "^" || tok.value === "_")) {
-        this.next();
-        this.skipArticulationScript();
+        const marker = this.next().value;
+        articulations.push(this.readArticulationScript(marker));
         continue;
       }
       break;
     }
-    return dynamic;
+    return { dynamic, articulations: articulations.filter(Boolean), tremolo };
   }
 
-  skipArticulationScript() {
+  readArticulationScript(marker) {
     const tok = this.peek();
     if (tok.type === "punct" && ".>-^_+!".includes(tok.value)) {
-      this.next();
-      return;
+      const script = this.next().value;
+      if (script === ".") return "staccato";
+      if (script === ">") return "accent";
+      if (script === "-") return "tenuto";
+      if (script === "^") return "marcato";
+      if (script === "!") return "staccatissimo";
+      if (script === "_") return "portato";
+      return null;
+    }
+    if (marker === "-" && (tok.type !== "punct" || !".>-^_+!".includes(tok.value))) {
+      // Zimmer-like trailing `d-` is treated as staccato.
+      return "staccato";
     }
     if (tok.type === "number" || tok.type === "string") {
       this.next();
-      return;
+      return null;
     }
-    if (tok.type === "cmd" && DYNAMICS[tok.value] == null) this.next();
+    if (tok.type === "cmd" && DYNAMICS[tok.value] == null) {
+      const name = this.next().value;
+      if (name === "staccato") return "staccato";
+      if (name === "accent") return "accent";
+      if (name === "tenuto") return "tenuto";
+      if (name === "marcato") return "marcato";
+      return null;
+    }
+    return marker === "^" ? "marcato" : null;
   }
 
   skipBlock() {
@@ -713,6 +737,7 @@ function renderMusic(node, vars, options) {
     notes: [],
     tempos: [],
     openTies: [],
+    transpose: 0,
   };
   walk(node, vars, state, 1);
   closeTies(state, state.time);
@@ -791,6 +816,11 @@ function walk(node, vars, state, scale) {
     return;
   }
   if (node.kind === "time") return;
+  if (node.kind === "transposition") {
+    // LilyPond \transposition bf means written C sounds as Bb.
+    state.transpose = node.pitch.midi - 60;
+    return;
+  }
   if (node.kind === "dynamic") {
     state.velocity = node.value;
     return;
@@ -806,15 +836,24 @@ function walk(node, vars, state, scale) {
     if (node.base != null) state.duration = writtenDurationBeats(node.base, node.dots);
     const velocity = node.dynamic || state.velocity;
     if (node.dynamic) state.velocity = node.dynamic;
+    const marks = {
+      articulations: node.articulations || [],
+      tremolo: node.tremolo || null,
+      technique: node.tremolo ? "tremolo" : "arco",
+    };
     if (node.kind === "drum") {
-      state.notes.push({ beat: state.time, duration: beats, midi: node.drum, velocity, drum: true });
+      state.notes.push({
+        beat: state.time, duration: beats, midi: node.drum, velocity, drum: true, ...marks,
+      });
     } else if (node.kind === "chord") {
       for (const pitch of node.pitches) {
-        const midi = realizePitch(pitch, state);
-        state.notes.push({ beat: state.time, duration: beats, midi, velocity, drum: false });
+        const midi = realizePitch(pitch, state) + state.transpose;
+        state.notes.push({
+          beat: state.time, duration: beats, midi, velocity, drum: false, ...marks,
+        });
       }
     } else {
-      const midi = realizePitch(node.pitch, state);
+      const midi = realizePitch(node.pitch, state) + state.transpose;
       if (node.tie && state.openTies.length) {
         // handled below
       }
@@ -823,7 +862,9 @@ function walk(node, vars, state, scale) {
         tied.duration += beats;
         tied.note.duration += beats;
       } else {
-        const note = { beat: state.time, duration: beats, midi, velocity, drum: false };
+        const note = {
+          beat: state.time, duration: beats, midi, velocity, drum: false, ...marks,
+        };
         state.notes.push(note);
         if (node.tie) state.openTies.push({ midi, note, duration: beats });
       }
@@ -892,6 +933,7 @@ function cloneMusicalState(state) {
     drums: state.drums,
     key: { ...state.key },
     barAccidentals: { ...state.barAccidentals },
+    transpose: state.transpose,
   };
 }
 
@@ -903,6 +945,7 @@ function restoreMusicalState(state, snap) {
   state.drums = snap.drums;
   state.key = { ...snap.key };
   state.barAccidentals = { ...snap.barAccidentals };
+  state.transpose = snap.transpose;
 }
 
 function closeTies(state) {
@@ -937,6 +980,8 @@ function buildScore(rawParts) {
     notes: part.notes,
     noteCount: part.notes.length,
     durationBeats: part.durationBeats,
+    hairpins: [],
+    controls: [],
   }));
 
   return {
