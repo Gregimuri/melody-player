@@ -279,6 +279,10 @@ function readPartLine(part, tokens, text, line, header) {
     chord.pitches.push(parsePitch(tokens[0], line, part));
     return;
   }
+  if (tokens.length === 1 && tokens[0] === "tie") {
+    attachTie(part, line);
+    return;
+  }
   if (part.instrument === "percussion") {
     const drum = parseDrum(tokens, line);
     addFilled(part, drum.duration, line);
@@ -300,8 +304,28 @@ function parseChordHeader(tokens, line, part) {
   return { kind: "chord-open", duration, marks, pitches: [], line };
 }
 
+function attachTie(part, line) {
+  const events = part.currentBar.events;
+  for (let index = events.length - 1; index >= 0; index -= 1) {
+    const event = events[index];
+    if (event.kind === "dyn" || event.kind === "technique" || event.kind === "hairpin-start") continue;
+    if (event.kind === "note" || event.kind === "chord" || event.kind === "drum") {
+      event.marks.tie = true;
+      return;
+    }
+    break;
+  }
+  throw new OrchScoreError("tie ставится после ноты или аккорда, на той же строке или следующей: «C5 1/2 tie»", line);
+}
+
 function parseNote(tokens, line, part) {
-  if (tokens.length < 2) throw new OrchScoreError("Нота выглядит как «D5 1/4»", line);
+  if (tokens.length < 2) {
+    const mark = tokens[0];
+    if (ARTICULATIONS.has(mark) || TECHNIQUES.has(mark) || /^tremolo(?::\d+)?$/.test(mark)) {
+      throw new OrchScoreError(`Знак «${mark}» пишется на строке ноты, например «C5 1/4 ${mark}»`, line);
+    }
+    throw new OrchScoreError("Нота выглядит как «D5 1/4»", line);
+  }
   const pitch = parsePitch(tokens[0], line, part);
   const duration = parseDuration(tokens[1], line);
   const marks = readMarks(tokens.slice(2), line);

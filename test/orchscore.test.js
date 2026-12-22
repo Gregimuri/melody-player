@@ -81,4 +81,37 @@ test("invalid OrchScore reports a readable Russian error", () => {
     () => parseOrchScore("orchscore 1\ntitle X\nmeter 4/4\ntempo 1 1 60\npart fl\nname F\ninstrument kazoo\n"),
     /Неизвестный инструмент «kazoo» \(строка 7\)/,
   );
+  assert.throws(
+    () => parseOrchScore("orchscore 1\ntitle X\nmeter 4/4\ntempo 1 1 60\npart fl\nname F\ninstrument flute\nbar 1\nstaccato\nC5 1/1\n"),
+    /Знак «staccato» пишется на строке ноты/,
+  );
+});
+
+test("Wellerman score loads, including a tie written on the next line", () => {
+  const wellerman = readFileSync(new URL("../examples/wellerman.orch", import.meta.url), "utf8");
+  const score = parseOrchScore(wellerman);
+  assert.equal(score.title, "Wellerman (Велерман)");
+  assert.deepEqual(score.parts.map((part) => part.name), [
+    "Flute", "Clarinet in Bb", "Violin I", "Violin II", "Cello",
+  ]);
+  const clarinet = score.parts.find((part) => part.id === "cl");
+  assert.equal(clarinet.notes[0].midi, 74 - 2);
+  const violin = score.parts.find((part) => part.id === "vn1");
+  assert.equal(violin.notes.at(-1).midi, 72);
+  assert.equal(violin.notes.at(-1).duration, 2);
+
+  const tied = parseOrchScore(`orchscore 1
+title Tie
+meter 4/4
+tempo 1 1 96
+part vn
+name Violin
+instrument violin
+bar 1
+C5 1/2
+tie
+C5 1/2
+`);
+  assert.equal(tied.parts[0].notes.length, 1);
+  assert.equal(tied.parts[0].notes[0].duration, 4);
 });
